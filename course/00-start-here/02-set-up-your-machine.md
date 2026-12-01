@@ -128,7 +128,10 @@ cd IdleGame
 npm install                                 # downloads the tools into node_modules/
 npm run check list                          # shows every exercise
 npm run check 00-01                         # runs the first one — it will FAIL, that's expected
+npm run app                                 # opens the course app in your browser
 ```
+
+The **course app** opens at `http://localhost:4321`: a dashboard, every lesson, and every exercise with **Run tests** and **Watch** buttons. Keep it open beside VS Code while you study. Everything below works from the terminal too. Try both and use whichever you like.
 
 ## 8. Your first exercise: `00-01`
 
@@ -140,7 +143,7 @@ Start watch mode:
 npm run watch 00-01
 ```
 
-Arrange VS Code so you can see the editor and the terminal at the same time. Edit, save, and watch the tests go green. When they all pass, press `q` to quit watch mode, then:
+Arrange VS Code so you can see the editor and the terminal at the same time. Edit, save, and watch the tests go green. (In the course app: open exercise `00-01`, press **Watch**, and the results update beside the brief every time you save.) When they all pass, press `q` to quit watch mode, then:
 
 ```bash
 npm run progress

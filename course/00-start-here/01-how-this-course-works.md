@@ -44,6 +44,8 @@ npm run progress        # ticks it off in PROGRESS.md
 git add -A && git commit -m "Complete exercise 07-03"
 ```
 
+Or do the same in the **course app** (`npm run app`): open the exercise, press **Watch**, and edit the file in VS Code. Results appear beside the brief every time you save, and the exercise ticks itself off when everything passes.
+
 > **Read the test file.** Tests are a precise, executable spec. Working out what a test expects is a skill you'll use every day at work.
 
 ### Projects (`course/projects/`)
@@ -53,7 +55,8 @@ Two mini-projects (P1 at the end of HTML/CSS, P2 at the end of React) give you p
 Twelve milestones, each written like a real ticket, with user stories, acceptance criteria and technical notes. You build the game in **your own new repository** with your own architecture decisions. The milestones tell you *what* to build and point you at the lessons that teach *how*. They never give you the code.
 
 ### Progress tracking
-- [`PROGRESS.md`](../../PROGRESS.md): tick lessons and projects yourself. `npm run progress` ticks exercises.
+- [`PROGRESS.md`](../../PROGRESS.md): tick lessons and projects yourself. Passing exercises are ticked for you (by the course app or `npm run progress`).
+- **The course app** (`npm run app`) shows all of this in your browser: a dashboard, every lesson, exercises with a Run tests button, and buttons to tick things off. It writes to the same files, so use whichever you prefer. See [`app/README.md`](../../app/README.md).
 - [`JOURNAL.md`](../../JOURNAL.md): a short learning log after each session.
 
 ### Support

@@ -62,5 +62,6 @@ Encouraging, concise and honest. Treat them as a capable future colleague. Celeb
 - `course/`: lessons, one folder per module, with a `README.md` per module (objectives, quiz, extra practice).
 - `exercises/<NN-module>/<NN-exercise>/`: starter code plus tests. Ids look like `07-03`. Hints are in `exercises/<NN-module>/HINTS.md`.
 - `solutions/`: reference solutions. **Spoilers**, so follow rule 2.
+- `app/`: the course app (`npm run app`), a local web UI for lessons, exercises, progress and the journal. It's course tooling, not an exercise. Its exercise page reveals hints one level at a time and keeps solutions locked until the tests pass; respect the same rules when helping.
 - `capstone/`: game design, architecture guide, milestone specs (C01–C12). The learner builds the game in a **separate repository** that they create in milestone C01, and they should copy this file into it.
 - Stack: TypeScript (strict), React 19, Vite, Tailwind, Zustand, Vitest + Testing Library + Playwright, Node + Express 5, PostgreSQL + Drizzle, Zod, cookie-based session auth.

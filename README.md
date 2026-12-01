@@ -80,8 +80,10 @@ The full map is in **[SYLLABUS.md](SYLLABUS.md)**.
 git clone <this repo>
 cd IdleGame
 npm install
-npm run check 00-01
+npm run app          # opens the course app in your browser
 ```
+
+The **course app** is the easiest way to take the course: lessons, exercises (with a Run tests button and hints), your progress and your journal in one place, on `http://localhost:4321`. See [`app/README.md`](app/README.md). Prefer the terminal? `npm run check 00-01` runs the first exercise.
 
 Your first exercise *should* fail. Open `exercises/00-start-here/01-hello-course/exercise.ts` and follow the instructions at the top of the file.
 
@@ -89,6 +91,7 @@ Your first exercise *should* fail. Open `exercises/00-start-here/01-hello-course
 
 | Command | What it does |
 |---|---|
+| `npm run app` | Opens the course app: lessons, exercises, progress and journal in your browser |
 | `npm run check 02-03` | Runs the tests for exercise 02-03 once |
 | `npm run watch 02-03` | Re-runs them every time you save, which is the best way to work |
 | `npm run check list` | Lists every exercise id |
@@ -97,7 +100,7 @@ Your first exercise *should* fail. Open `exercises/00-start-here/01-hello-course
 
 ## Tracking your progress
 
-- **[PROGRESS.md](PROGRESS.md)** is your tracker. You tick **lessons** and **projects** yourself. `npm run progress` ticks **exercises** automatically when their tests pass.
+- **[PROGRESS.md](PROGRESS.md)** is your tracker. You tick **lessons** and **projects** yourself (or with the "Mark as complete" button in the course app). Exercises are ticked automatically when their tests pass, by the app or by `npm run progress`.
 - **Commit `PROGRESS.md` regularly.** That gives you git practice and a history of your progress, and you can check it on GitHub from your phone.
 - **[JOURNAL.md](JOURNAL.md)** is your learning log. Write two or three lines after each session. In interviews you'll be asked "tell me about a hard bug you fixed", and the journal is where those stories come from.
 
@@ -138,6 +141,8 @@ exercises/       ← auto-graded exercises (you edit these)
 solutions/       ← reference solutions (spoilers!)
 capstone/        ← the game design, architecture guide and 12 milestone specs
 scripts/         ← the check/progress tooling
+app/             ← the course app (npm run app)
+.course-app/     ← the app's record of your hints, checklists and unlocks (commit it)
 ```
 
 ## Ground rules

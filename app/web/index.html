@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Idle Game Academy</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f59e0b' d='M12 2c1.2 3.6 5 5.4 5 10.2A5 5 0 0 1 7 12.2c0-2.4 1.2-3.6 1.8-4.8.6 1.8 1.8 2.4 3 2.4 0-2.4-1.2-4.8.2-7.8z'/%3E%3C/svg%3E" />
+    <script>
+      // Apply the saved theme before the first paint, so there's no flash.
+      try {
+        const pref = localStorage.getItem('course-app-theme') ?? 'system';
+        const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

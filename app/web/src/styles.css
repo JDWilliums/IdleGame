@@ -1,0 +1,103 @@
+@import 'tailwindcss' source('./');
+@plugin '@tailwindcss/typography';
+
+/* Dark mode follows a class on <html>, so the theme toggle can override the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4.5rem; /* anchors land below the sticky header */
+  }
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-amber-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Rendered course documents ──────────────────────────────────────────── */
+.doc :where(h1, h2, h3, h4) {
+  scroll-margin-top: 5rem;
+}
+.doc :where(code):not(:where(pre code))::before,
+.doc :where(code):not(:where(pre code))::after {
+  content: none;
+}
+.doc :where(code):not(:where(pre code)) {
+  @apply rounded bg-stone-200/70 px-1.5 py-0.5 font-medium dark:bg-stone-800;
+}
+.doc .table-wrap {
+  overflow-x: auto;
+}
+.doc .table-wrap table {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.doc details {
+  @apply my-4 rounded-lg border border-stone-300 bg-white px-4 py-2 dark:border-stone-700 dark:bg-stone-900;
+}
+.doc details > summary {
+  @apply cursor-pointer font-semibold text-amber-800 dark:text-amber-300;
+}
+.doc details[open] > summary {
+  @apply mb-2;
+}
+.doc li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.4em;
+}
+.doc input[type='checkbox'] {
+  @apply mr-2 size-4 translate-y-0.5 accent-emerald-600;
+}
+.doc input[type='checkbox']:not(:disabled) {
+  cursor: pointer;
+}
+.doc blockquote {
+  @apply rounded-r-lg border-l-amber-500 bg-amber-50 py-1 not-italic dark:bg-amber-950/30;
+}
+.doc blockquote p::before,
+.doc blockquote p::after {
+  content: none;
+}
+
+/* ── Highlighted code (shiki writes both themes as CSS variables) ───────── */
+.code-block {
+  margin: 1.25em 0;
+}
+.shiki {
+  @apply overflow-x-auto rounded-lg border border-stone-200 p-4 text-[0.85em] leading-relaxed dark:border-stone-800;
+  color: var(--shiki-light);
+  background-color: #f8f7f4 !important;
+}
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki {
+  color: var(--shiki-dark);
+  background-color: #1c1917 !important;
+}
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.doc .code-block pre {
+  margin: 0;
+}
+
+mark {
+  @apply rounded bg-amber-200 px-0.5 text-inherit dark:bg-amber-700/60;
+}

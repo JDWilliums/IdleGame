@@ -2,7 +2,7 @@
 
 > **How this file works**
 > - Tick **lessons**, **projects** and **milestones** yourself: change `[ ]` to `[x]` when you finish one.
-> - **Exercises are ticked for you.** Run `npm run progress` and it marks every exercise whose tests pass.
+> - **Exercises are ticked for you.** Run `npm run progress` and it marks every exercise whose tests pass. The course app (`npm run app`) does the same when you run an exercise's tests, and has "Mark as complete" buttons for everything else.
 > - Commit this file after each session (`git add PROGRESS.md && git commit -m "Progress: finished 02.3"`).
 > - Only tick a lesson once you can answer its "Check your understanding" questions without looking.
 
