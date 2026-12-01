@@ -35,14 +35,16 @@ function listen(server: http.Server, preferred: number, attempts = 10): Promise<
 }
 
 function openBrowser(url: string) {
-  const [command, args] =
+  const windows = process.platform === 'win32';
+  const [command, args]: [string, string[]] =
     process.platform === 'darwin'
       ? ['open', [url]]
-      : process.platform === 'win32'
-        ? ['cmd', ['/c', 'start', '""', url]]
+      : windows
+        ? ['cmd', ['/c', 'start', '""', url]] // the empty "" is the window title `start` expects first
         : ['xdg-open', [url]];
   try {
-    const child = spawn(command, args as string[], { stdio: 'ignore', detached: true });
+    // On Windows, pass the arguments exactly as written so cmd sees `start "" http://…`.
+    const child = spawn(command, args, { stdio: 'ignore', detached: true, windowsVerbatimArguments: windows });
     child.on('error', () => {}); // no browser available: the URL is printed anyway
     child.unref();
   } catch {

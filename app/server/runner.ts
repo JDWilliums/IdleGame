@@ -39,7 +39,11 @@ const NOISE = /node_modules|node:internal|<anonymous>/;
  * first two stack frames from your own files (where the problem probably is).
  */
 export function cleanFailure(message: string, root = ROOT): string {
-  const lines = message.replace(ANSI, '').replaceAll(`${root}${path.sep}`, '').replaceAll(`${root}/`, '').split('\n');
+  // On Windows, Vitest prints C:/Users/… (forward slashes) even though the repo path is C:\Users\…
+  const prefixes = [`${root}${path.sep}`, `${root}/`, `${root.replaceAll('\\', '/')}/`];
+  let text = message.replace(ANSI, '').replaceAll('\r\n', '\n');
+  for (const prefix of prefixes) text = text.replaceAll(prefix, '');
+  const lines = text.split('\n');
   const kept: string[] = [];
   let frames = 0;
   for (const line of lines) {

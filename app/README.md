@@ -94,6 +94,7 @@ The front end hot-reloads when you edit `app/web/src`. Changes to `app/server` n
 
 | Problem | Fix |
 |---|---|
+| "The course app's dependencies aren't installed yet", or `'tsx' is not recognized` | Run `npm install` in the course folder. Do it again after any `git pull` that changes `package.json`. If it still happens, check that the `NODE_ENV` environment variable isn't set to `production` (that makes npm skip the tools the course needs). |
 | "Port 4321 is in use" | The app tries the next ten ports automatically; read the URL it prints. Or use `--port`. |
 | The browser didn't open | Open the URL printed in the terminal yourself. |
 | "Open in VS Code" does nothing | VS Code must be installed. Its `vscode://` links open the file in the window you already have open. |

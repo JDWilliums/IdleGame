@@ -11,7 +11,7 @@
     "check": "node scripts/check.mjs",
     "watch": "node scripts/check.mjs --watch",
     "progress": "node scripts/progress.mjs",
-    "app": "tsx app/server/main.ts",
+    "app": "node scripts/app.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verify:solutions": "cross-env SOLUTIONS=1 vitest run",

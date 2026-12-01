@@ -185,6 +185,11 @@ describe('vitest reports', () => {
   it('strips colours and library frames', () => {
     expect(cleanFailure('\x1b[2mhi\x1b[0m\n at node_modules/a.js\nend', '/root')).toBe('hi\nend');
   });
+
+  it('shortens Windows paths, which Vitest prints with forward slashes', () => {
+    const message = 'Error: nope\r\n    at f (C:/Users/jo/IdleGame/exercises/01-x/01-y/exercise.ts:3:9)\r\n';
+    expect(cleanFailure(message, 'C:\\Users\\jo\\IdleGame')).toBe('Error: nope\n    at f (exercises/01-x/01-y/exercise.ts:3:9)');
+  });
 });
 
 describe('journal', () => {

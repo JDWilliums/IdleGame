@@ -51,8 +51,15 @@ function readJson<T>(file: string, schema: z.ZodType<T>): T {
 function writeJson(file: string, value: unknown) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\n`);
-  fs.renameSync(tmp, file); // atomic on the same disk: never a half-written file
+  const json = `${JSON.stringify(value, null, 2)}\n`;
+  fs.writeFileSync(tmp, json);
+  try {
+    fs.renameSync(tmp, file); // atomic on the same disk: never a half-written file
+  } catch {
+    // Windows refuses the rename if another program (an editor, antivirus) has the file open.
+    fs.writeFileSync(file, json);
+    fs.rmSync(tmp, { force: true });
+  }
 }
 
 export type StateStore = {
